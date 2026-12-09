@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Writer Mode</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: #E6D8C1;
+            color: #3D2B1F;
+            font-family: Georgia, serif;
+        }
+
+        nav {
+            height: 55px;
+            background-color: #3D2B1F;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 0 30px;
+
+            color: white;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            cursor: pointer;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 25px auto;
+        }
+
+        .box {
+            background-color: #D9B382;
+            border: 1px solid #555;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        h1,
+        h2 {
+            border-bottom: 2px solid #3D2B1F;
+            padding-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+
+            border: 1px solid #555;
+            border-radius: 6px;
+
+            background-color: #F2E7D3;
+
+            font-family: Georgia, serif;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 11px 18px;
+            margin-top: 15px;
+
+            background-color: #3D2B1F;
+            color: white;
+
+            border: none;
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-family: Georgia, serif;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .danger {
+            background-color: #7A3028;
+        }
+
+        .cover-preview {
+            width: 150px;
+            height: 210px;
+
+            object-fit: cover;
+
+            border: 1px solid #555;
+            border-radius: 6px;
+
+            margin-top: 10px;
+
+            display: none;
+        }
+
+        .my-book {
+            display: flex;
+            gap: 15px;
+
+            background-color: #E6D8C1;
+
+            border: 1px solid #555;
+            border-radius: 8px;
+
+            padding: 15px;
+
+            margin-top: 15px;
+        }
+
+        .my-book-cover {
+            width: 90px;
+            height: 125px;
+
+            object-fit: cover;
+
+            border: 1px solid #555;
+            border-radius: 5px;
+
+            background-color: #D9B382;
+
+            flex-shrink: 0;
+        }
+
+        .no-cover {
+            width: 90px;
+            height: 125px;
+
+            background-color: #D9B382;
+
+            border: 1px solid #555;
+            border-radius: 5px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            flex-shrink: 0;
+        }
+
+        .my-book-info {
+            flex: 1;
+        }
+
+        .my-book-info h3 {
+            margin-top: 0;
+        }
+
+        .chapter-item {
+            background-color: #E6D8C1;
+
+            border: 1px solid #555;
+            border-radius: 7px;
+
+            padding: 15px;
+
+            margin-top: 10px;
+        }
+
+        .chapter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+        }
+
+            .logo{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:10px}
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        footer {
+            margin-top: auto;
+            height: 45px;
+            background-color: #3D2B1F;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 13px;
+        }
+
+    
+        .brand {
+            font-family: 'Great Vibes', 'Brush Script MT', 'Segoe Script', cursive;
+            font-size: 26px;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        nav > div {
+            white-space: nowrap;
+        }
+
+        @media (max-width: 480px) {
+
+            .brand {
+                font-size: 19px;
+            }
+
+            nav a {
+                margin-left: 8px;
+                font-size: 12px;
+            }
+
+            .logo {
+                margin-right: 6px;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+    <div>
+        <img src="logo.png" class="logo" alt="Logo" onerror="this.style.display='none'">
+        <span class="brand">Writer Mode</span>
+    </div>
+
+    <div>
+
+        <a href="writerprofile.html">
+            👤 Profile
+        </a>
+
+        <a href="#" onclick="logout();return false;">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<div class="container">
+
+
+    <!-- =========================================
+         MY BOOKS
+    ========================================== -->
+
+    <div class="box" id="dashboard">
+
+        <h2>
+            📚 My Books
+        </h2>
+
+        <div id="myBooks">
+
+            Loading your books...
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         BOOK INFORMATION
+    ========================================== -->
+
+    <div class="box">
+
+        <h1 id="formTitle">
+            ✍️ Create Your Book
+        </h1>
+
+
+        <label>
+            Book Title
+        </label>
+
+        <input
+            type="text"
+            id="bookTitle"
+            placeholder="Enter your book title"
+        >
+
+
+        <label>
+            Author
+        </label>
+
+        <input
+            type="text"
+            id="bookAuthor"
+            placeholder="Author name"
+        >
+
+
+        <label>
+            Genre
+        </label>
+
+        <select id="bookGenre">
+
+            <option value="Fantasy">
+                Fantasy
+            </option>
+
+            <option value="Comedy">
+                Comedy
+            </option>
+
+            <option value="Romance">
+                Romance
+            </option>
+
+            <option value="Action">
+                Action
+            </option>
+
+            <option value="Horror">
+                Horror
+            </option>
+
+            <option value="History">
+                History
+            </option>
+
+            <option value="Science">
+                Science
+            </option>
+
+            <option value="Technologies">
+                Technologies
+            </option>
+
+            <option value="Biography">
+                Biography
+            </option>
+
+            <option value="Other">
+                Other
+            </option>
+
+        </select>
+
+
+        <label>
+            Synopsis
+        </label>
+
+        <textarea
+            id="bookSynopsis"
+            placeholder="Write your book synopsis..."
+        ></textarea>
+
+
+        <label>
+            Status
+        </label>
+
+        <select id="bookStatus">
+
+            <option value="Ongoing">
+                Ongoing
+            </option>
+
+            <option value="Completed">
+                Completed
+            </option>
+
+            <option value="Hiatus">
+                Hiatus
+            </option>
+
+        </select>
+
+
+        <label>
+            Book Cover
+        </label>
+
+        <input
+            type="file"
+            id="bookCover"
+            accept="image/*"
+            onchange="previewCover()"
+        >
+
+
+        <img
+            id="coverPreview"
+            class="cover-preview"
+        >
+
+
+        <br>
+
+
+        <button
+            onclick="saveBook()"
+        >
+            💾 Save Book
+        </button>
+
+
+        <button
+            onclick="newBook()"
+        >
+            ➕ New Book
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================================
+         CHAPTER EDITOR
+    ========================================== -->
+
+    <div class="box">
+
+        <h2>
+            📖 Write a Chapter
+        </h2>
+
+
+        <p id="currentBookMessage">
+
+            Please create or select a book first.
+
+        </p>
+
+
+        <label>
+            Chapter Title
+        </label>
+
+        <input
+            type="text"
+            id="chapterTitle"
+            placeholder="Example: Chapter 1 - The Beginning"
+        >
+
+
+        <label>
+            Chapter Content
+        </label>
+
+        <textarea
+            id="chapterContent"
+            placeholder="Start writing your chapter here..."
+        ></textarea>
+
+
+        <button
+            onclick="saveChapter()"
+        >
+            💾 Save Chapter
+        </button>
+
+
+        <button
+            onclick="clearChapter()"
+        >
+            Clear
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================================
+         CHAPTER LIST
+    ========================================== -->
+
+    <div class="box">
+
+        <h2>
+            📚 Chapters
+        </h2>
+
+
+        <div id="chapterList">
+
+            <div class="empty">
+                Select a book first.
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<footer> Made with ♥ by KFJS @ 2026 </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="db.js"></script>
+<script type="text/plain" id="app-script">
+
+
+// =================================================
+// LOGIN
+// =================================================
+
+let currentUser =
+    JSON.parse(
+        localStorage.getItem("currentUser")
+    );
+
+
+if (!currentUser) {
+
+    alert("Please login first.");
+
+    window.location.href =
+        "login.html";
+
+}
+
+
+
+// =================================================
+// GET BOOKS
+// =================================================
+
+if (currentUser && currentUser.role && currentUser.role !== "writer") {
+
+    window.location.href =
+        "index.html";
+
+}
+
+
+
+let books =
+    JSON.parse(
+        localStorage.getItem("books")
+    ) || [];
+
+
+
+let currentBook = null;
+
+let editingChapterIndex = -1;
+
+let editingBookId = null;
+
+let coverData = "";
+
+
+
+// =================================================
+// GET CURRENT USERNAME
+// =================================================
+
+let username =
+    currentUser ? currentUser.username : "";
+
+
+
+// =================================================
+// PREVIEW COVER
+// =================================================
+
+function previewCover() {
+
+    let file =
+        document.getElementById(
+            "bookCover"
+        ).files[0];
+
+
+    if (!file) {
+        return;
+    }
+
+
+    let reader =
+        new FileReader();
+
+
+    reader.onload =
+        function(event) {
+
+            coverData =
+                event.target.result;
+
+
+            let preview =
+                document.getElementById(
+                    "coverPreview"
+                );
+
+
+            preview.src =
+                coverData;
+
+
+            preview.style.display =
+                "block";
+
+        };
+
+
+    reader.readAsDataURL(file);
+
+}
+
+
+
+// =================================================
+// SAVE BOOK
+// =================================================
+
+function saveBook() {
+
+    let title =
+        document.getElementById(
+            "bookTitle"
+        ).value.trim();
+
+
+    let author =
+        document.getElementById(
+            "bookAuthor"
+        ).value.trim();
+
+
+    let genre =
+        document.getElementById(
+            "bookGenre"
+        ).value;
+
+
+    let synopsis =
+        document.getElementById(
+            "bookSynopsis"
+        ).value.trim();
+
+
+    let status =
+        document.getElementById(
+            "bookStatus"
+        ).value;
+
+
+
+    if (!title) {
+
+        alert(
+            "Please enter a book title."
+        );
+
+        return;
+
+    }
+
+
+    if (!author) {
+
+        alert(
+            "Please enter the author."
+        );
+
+        return;
+
+    }
+
+
+
+    // =========================================
+    // EDIT EXISTING BOOK
+    // =========================================
+
+    if (editingBookId !== null) {
+
+        let index =
+            books.findIndex(
+                function(book) {
+
+                    return String(book.id) ===
+                           String(editingBookId);
+
+                }
+            );
+
+
+        if (index !== -1) {
+
+            books[index].title =
+                title;
+
+            books[index].author =
+                author;
+
+            books[index].genre =
+                genre;
+
+            books[index].synopsis =
+                synopsis;
+
+            books[index].status =
+                status;
+
+
+            if (coverData !== "") {
+
+                books[index].cover =
+                    coverData;
+
+            }
+
+
+            currentBook =
+                books[index];
+
+
+            DB.saveBooks(books);
+
+
+            alert(
+                "Book updated successfully!"
+            );
+
+
+            displayMyBooks();
+
+            displayChapters();
+
+            updateCurrentBookMessage();
+
+            return;
+
+        }
+
+    }
+
+
+
+    // =========================================
+    // CREATE NEW BOOK
+    // =========================================
+
+    let newBookObject = {
+
+        id:
+            Date.now().toString(),
+
+        title:
+            title,
+
+        author:
+            author,
+
+        genre:
+            genre,
+
+        synopsis:
+            synopsis,
+
+        status:
+            status,
+
+        cover:
+            coverData,
+
+        writer:
+            username,
+
+        chapters:
+            []
+
+    };
+
+
+    books.push(
+        newBookObject
+    );
+
+
+    DB.saveBooks(books);
+
+
+    currentBook =
+        newBookObject;
+
+
+    editingBookId =
+        currentBook.id;
+
+
+    document.getElementById(
+        "formTitle"
+    ).textContent =
+        "✍️ Editing: " +
+        currentBook.title;
+
+
+    alert(
+        "Book saved! You can now add chapters."
+    );
+
+
+    displayMyBooks();
+
+    displayChapters();
+
+    updateCurrentBookMessage();
+
+}
+
+
+
+// =================================================
+// LOAD BOOK FOR EDITING
+// =================================================
+
+function editBook(
+    id
+) {
+
+    let book =
+        books.find(
+            function(item) {
+
+                return String(item.id) ===
+                       String(id);
+
+            }
+        );
+
+
+    if (!book) {
+        return;
+    }
+
+
+    currentBook =
+        book;
+
+
+    editingBookId =
+        book.id;
+
+
+    document.getElementById(
+        "bookTitle"
+    ).value =
+        book.title || "";
+
+
+    document.getElementById(
+        "bookAuthor"
+    ).value =
+        book.author || "";
+
+
+    document.getElementById(
+        "bookGenre"
+    ).value =
+        book.genre || "Fantasy";
+
+
+    document.getElementById(
+        "bookSynopsis"
+    ).value =
+        book.synopsis || "";
+
+
+    document.getElementById(
+        "bookStatus"
+    ).value =
+        book.status || "Ongoing";
+
+
+    coverData =
+        book.cover || "";
+
+
+    if (coverData !== "") {
+
+        let preview =
+            document.getElementById(
+                "coverPreview"
+            );
+
+
+        preview.src =
+            coverData;
+
+
+        preview.style.display =
+            "block";
+
+    }
+
+    else {
+
+        document.getElementById(
+            "coverPreview"
+        ).style.display =
+            "none";
+
+    }
+
+
+    document.getElementById(
+        "formTitle"
+    ).textContent =
+        "✍️ Editing: " +
+        book.title;
+
+
+    displayChapters();
+
+    updateCurrentBookMessage();
+
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+
+
+// =================================================
+// DELETE BOOK
+// =================================================
+
+function deleteBook(
+    id
+) {
+
+    let answer =
+        confirm(
+            "Are you sure you want to delete this entire book and all its chapters?"
+        );
+
+
+    if (!answer) {
+        return;
+    }
+
+
+    books =
+        books.filter(
+            function(book) {
+
+                return String(book.id) !==
+                       String(id);
+
+            }
+        );
+
+
+    DB.saveBooks(books);
+
+
+    if (
+        currentBook &&
+        String(currentBook.id) ===
+        String(id)
+    ) {
+
+        currentBook =
+            null;
+
+        editingBookId =
+            null;
+
+        newBook();
+
+    }
+
+
+    displayMyBooks();
+
+    displayChapters();
+
+}
+
+
+
+// =================================================
+// DISPLAY MY BOOKS
+// =================================================
+
+function displayMyBooks() {
+
+    books =
+        JSON.parse(
+            localStorage.getItem("books")
+        ) || [];
+
+
+    let myBooks =
+        books.filter(
+            function(book) {
+
+                return String(
+                    book.writer
+                ) === String(
+                    username
+                );
+
+            }
+        );
+
+
+    let container =
+        document.getElementById(
+            "myBooks"
+        );
+
+
+    container.innerHTML =
+        "";
+
+
+
+    if (
+        myBooks.length === 0
+    ) {
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                <p>
+                    You haven't created any books yet.
+                </p>
+
+                <p>
+                    Create your first book below! ✍️
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+
+    myBooks.forEach(
+        function(book) {
+
+
+            let div =
+                document.createElement(
+                    "div"
+                );
+
+
+            div.className =
+                "my-book";
+
+
+
+            let coverHTML;
+
+
+            if (
+                book.cover &&
+                book.cover !== ""
+            ) {
+
+                coverHTML = `
+
+                    <img
+                        src="${book.cover}"
+                        class="my-book-cover"
+                    >
+
+                `;
+
+            }
+
+            else {
+
+                coverHTML = `
+
+                    <div class="no-cover">
+
+                        📖
+                        <br>
+                        No Cover
+
+                    </div>
+
+                `;
+
+            }
+
+
+
+            let chapterCount =
+
+                Array.isArray(
+                    book.chapters
+                )
+
+                ? book.chapters.length
+
+                : 0;
+
+
+
+            div.innerHTML = `
+
+                ${coverHTML}
+
+
+                <div class="my-book-info">
+
+                    <h3>
+
+                        ${escapeHTML(
+                            book.title ||
+                            "Untitled"
+                        )}
+
+                    </h3>
+
+
+                    <p>
+
+                        Author:
+                        ${escapeHTML(
+                            book.author ||
+                            "Unknown"
+                        )}
+
+                    </p>
+
+
+                    <p>
+
+                        Genre:
+                        ${escapeHTML(
+                            book.genre ||
+                            "Other"
+                        )}
+
+                    </p>
+
+
+                    <p>
+
+                        Status:
+                        ${escapeHTML(
+                            book.status ||
+                            "Ongoing"
+                        )}
+
+                    </p>
+
+
+                    <p>
+
+                        Chapters:
+                        ${chapterCount}
+                        &nbsp;|&nbsp;
+                        Words:
+                        ${countBookWords(book)}
+
+                    </p>
+
+
+                    <button
+                        onclick="editBook('${book.id}')"
+                    >
+
+                        ✏️ Edit
+
+                    </button>
+
+
+                    <button
+                        class="danger"
+                        onclick="deleteBook('${book.id}')"
+                    >
+
+                        🗑️ Delete
+
+                    </button>
+
+                </div>
+
+            `;
+
+
+            container.appendChild(
+                div
+            );
+
+        }
+    );
+
+}
+
+
+
+// =================================================
+// DASHBOARD (writer's own books only)
+// =================================================
+
+function countWords(text) {
+
+    let t = String(text || "").trim();
+
+    return t ? t.split(/\s+/).length : 0;
+
+}
+
+
+function countBookWords(book) {
+
+    if (!Array.isArray(book.chapters)) {
+        return 0;
+    }
+
+    return book.chapters.reduce(
+        function(total, chapter) {
+
+            return total + countWords(chapter.content);
+
+        }, 0
+    );
+
+}
+
+
+
+
+// =================================================
+// SAVE CHAPTER
+// =================================================
+
+function saveChapter() {
+
+
+    if (!currentBook) {
+
+        alert(
+            "Please create or select a book first."
+        );
+
+        return;
+
+    }
+
+
+
+    let title =
+        document.getElementById(
+            "chapterTitle"
+        ).value.trim();
+
+
+    let content =
+        document.getElementById(
+            "chapterContent"
+        ).value.trim();
+
+
+
+    if (!title) {
+
+        alert(
+            "Please enter a chapter title."
+        );
+
+        return;
+
+    }
+
+
+    if (!content) {
+
+        alert(
+            "Please write something in the chapter."
+        );
+
+        return;
+
+    }
+
+
+
+    let chapter = {
+
+        id:
+            Date.now().toString(),
+
+        title:
+            title,
+
+        content:
+            content
+
+    };
+
+
+
+    if (
+        editingChapterIndex !== -1
+    ) {
+
+        currentBook.chapters[
+            editingChapterIndex
+        ] = chapter;
+
+
+        editingChapterIndex =
+            -1;
+
+    }
+
+    else {
+
+        if (
+            !Array.isArray(
+                currentBook.chapters
+            )
+        ) {
+
+            currentBook.chapters =
+                [];
+
+        }
+
+
+        currentBook.chapters.push(
+            chapter
+        );
+
+    }
+
+
+
+    // UPDATE BOOK
+
+    let bookIndex =
+        books.findIndex(
+            function(book) {
+
+                return String(book.id) ===
+                       String(currentBook.id);
+
+            }
+        );
+
+
+    if (bookIndex !== -1) {
+
+        books[bookIndex] =
+            currentBook;
+
+    }
+
+
+
+    DB.saveBooks(books);
+
+
+    alert(
+        "Chapter saved successfully!"
+    );
+
+
+    clearChapter();
+
+    displayMyBooks();
+
+    displayChapters();
+
+}
+
+
+
+// =================================================
+// DISPLAY CHAPTERS
+// =================================================
+
+function displayChapters() {
+
+    let list =
+        document.getElementById(
+            "chapterList"
+        );
+
+
+    list.innerHTML =
+        "";
+
+
+    if (!currentBook) {
+
+        list.innerHTML = `
+
+            <div class="empty">
+
+                Select a book first.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    if (
+        !currentBook.chapters ||
+        currentBook.chapters.length === 0
+    ) {
+
+        list.innerHTML = `
+
+            <div class="empty">
+
+                No chapters yet.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+
+    currentBook.chapters.forEach(
+        function(
+            chapter,
+            index
+        ) {
+
+
+            let div =
+                document.createElement(
+                    "div"
+                );
+
+
+            div.className =
+                "chapter-item";
+
+
+            div.innerHTML = `
+
+                <strong>
+
+                    Chapter ${index + 1}:
+
+                    ${escapeHTML(
+                        chapter.title
+                    )}
+
+                </strong>
+
+
+                <br>
+
+
+                <button
+                    onclick="editChapter(${index})"
+                >
+
+                    ✏️ Edit
+
+                </button>
+
+
+                <button
+                    class="danger"
+                    onclick="deleteChapter(${index})"
+                >
+
+                    🗑️ Delete
+
+                </button>
+
+            `;
+
+
+            list.appendChild(
+                div
+            );
+
+        }
+    );
+
+}
+
+
+
+// =================================================
+// EDIT CHAPTER
+// =================================================
+
+function editChapter(
+    index
+) {
+
+
+    if (!currentBook) {
+        return;
+    }
+
+
+    let chapter =
+        currentBook.chapters[
+            index
+        ];
+
+
+    if (!chapter) {
+        return;
+    }
+
+
+    document.getElementById(
+        "chapterTitle"
+    ).value =
+        chapter.title;
+
+
+    document.getElementById(
+        "chapterContent"
+    ).value =
+        chapter.content;
+
+
+    editingChapterIndex =
+        index;
+
+
+    document.getElementById(
+        "chapterTitle"
+    ).scrollIntoView({
+
+        behavior: "smooth"
+
+    });
+
+}
+
+
+
+// =================================================
+// DELETE CHAPTER
+// =================================================
+
+function deleteChapter(
+    index
+) {
+
+
+    if (!currentBook) {
+        return;
+    }
+
+
+    let answer =
+        confirm(
+            "Delete this chapter?"
+        );
+
+
+    if (!answer) {
+        return;
+    }
+
+
+    currentBook.chapters.splice(
+        index,
+        1
+    );
+
+
+    let bookIndex =
+        books.findIndex(
+            function(book) {
+
+                return String(book.id) ===
+                       String(currentBook.id);
+
+            }
+        );
+
+
+    if (bookIndex !== -1) {
+
+        books[bookIndex] =
+            currentBook;
+
+    }
+
+
+    DB.saveBooks(books);
+
+
+    displayMyBooks();
+
+    displayChapters();
+
+}
+
+
+
+// =================================================
+// CLEAR CHAPTER
+// =================================================
+
+function clearChapter() {
+
+    document.getElementById(
+        "chapterTitle"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "chapterContent"
+    ).value =
+        "";
+
+
+    editingChapterIndex =
+        -1;
+
+}
+
+
+
+// =================================================
+// NEW BOOK
+// =================================================
+
+function newBook() {
+
+
+    currentBook =
+        null;
+
+
+    editingBookId =
+        null;
+
+
+    coverData =
+        "";
+
+
+    document.getElementById(
+        "formTitle"
+    ).textContent =
+        "✍️ Create Your Book";
+
+
+    document.getElementById(
+        "bookTitle"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "bookAuthor"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "bookSynopsis"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "bookStatus"
+    ).value =
+        "Ongoing";
+
+
+    document.getElementById(
+        "bookGenre"
+    ).value =
+        "Fantasy";
+
+
+    document.getElementById(
+        "bookCover"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "coverPreview"
+    ).style.display =
+        "none";
+
+
+    clearChapter();
+
+    updateCurrentBookMessage();
+
+    displayChapters();
+
+}
+
+
+
+// =================================================
+// CURRENT BOOK MESSAGE
+// =================================================
+
+function updateCurrentBookMessage() {
+
+    let message =
+        document.getElementById(
+            "currentBookMessage"
+        );
+
+
+    if (currentBook) {
+
+        message.textContent =
+            "Currently writing: " +
+            currentBook.title;
+
+    }
+
+    else {
+
+        message.textContent =
+            "Please create or select a book first.";
+
+    }
+
+}
+
+
+
+// =================================================
+// ESCAPE HTML
+// =================================================
+
+function escapeHTML(
+    text
+) {
+
+    let div =
+        document.createElement(
+            "div"
+        );
+
+
+    div.textContent =
+        text;
+
+
+    return div.innerHTML;
+
+}
+
+
+
+// =================================================
+// NAVIGATION
+// =================================================
+
+function logout() {
+
+    DB.signOut();
+    return;
+
+
+    window.location.href =
+        "login.html";
+
+}
+
+
+
+// =================================================
+// START
+// =================================================
+
+displayMyBooks();
+
+updateCurrentBookMessage();
+
+displayChapters();
+
+
+// Opened from the profile page with ?edit=BOOK_ID
+let editId =
+    new URLSearchParams(
+        window.location.search
+    ).get("edit");
+
+if (editId) {
+
+    let own = books.find(
+        function(book) {
+
+            return String(book.id) === String(editId) &&
+                   String(book.writer) === String(username);
+
+        }
+    );
+
+    if (own) {
+        editBook(editId);
+    }
+
+}
+
+
+</script>
+<script>DB.boot();</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Library Login</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            background-color: #D9B382;
+
+            font-family: Arial, sans-serif;
+        }
+
+
+        .login-box {
+
+            width: 350px;
+
+            background-color: #E6D8C1;
+
+            padding: 30px;
+
+            border-radius: 12px;
+
+            border: 1px solid black;
+
+            box-shadow:
+                0 4px 10px
+                rgba(0, 0, 0, 0.2);
+        }
+
+
+        h1 {
+
+            text-align: center;
+
+            color: #3D2B1F;
+
+            margin-bottom: 25px;
+            font-family: 'Great Vibes', 'Brush Script MT', 'Segoe Script', cursive;
+            font-weight: normal;
+            font-style: normal;
+            letter-spacing: 0;
+            font-size: 46px;
+        }
+
+
+        label {
+
+            display: block;
+
+            margin-top: 12px;
+
+            color: #3D2B1F;
+
+            font-weight: bold;
+        }
+
+
+        input {
+
+            width: 100%;
+
+            padding: 11px;
+
+            margin-top: 6px;
+
+            border: 1px solid #555;
+
+            border-radius: 6px;
+        }
+
+
+        button {
+
+            width: 100%;
+
+            padding: 12px;
+
+            margin-top: 20px;
+
+            background-color: #3D2B1F;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-size: 15px;
+        }
+
+
+        button:hover {
+
+            background-color: #5A4030;
+        }
+
+
+        .register-link {
+
+            text-align: center;
+
+            margin-top: 20px;
+        }
+
+
+        .register-link a {
+
+            color: #3D2B1F;
+
+            font-weight: bold;
+
+            text-decoration: none;
+        }
+
+    
+        .brand-logo {
+            display: block;
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 4px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="login-box">
+
+    <img src="logo.png" class="brand-logo" alt="Logo" onerror="this.style.display='none'">
+    <h1>Library Login</h1>
+
+
+    <form onsubmit="loginUser(event)">
+
+
+        <!-- USERNAME -->
+
+        <label>
+            Username
+        </label>
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Enter username"
+            required
+        >
+
+
+
+        <!-- PASSWORD -->
+
+        <label>
+            Password
+        </label>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter password"
+            required
+        >
+
+
+
+        <!-- LOGIN -->
+
+        <button type="submit">
+            Login
+        </button>
+
+
+    </form>
+
+
+
+    <div class="register-link">
+
+        Don't have an account?
+
+        <a href="register.html">
+            Register
+        </a>
+
+    </div>
+
+
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="db.js"></script>
+<script>
+
+async function loginUser(event) {
+
+    event.preventDefault();
+
+    let username = document.getElementById("username").value.trim();
+    let password = document.getElementById("password").value;
+
+    const { error } = await sb.auth.signInWithPassword({
+        email: usernameToEmail(username),
+        password: password
+    });
+
+    if (error) {
+        alert("Incorrect username or password.");
+        return;
+    }
+
+    const { data: { user } } = await sb.auth.getUser();
+
+    const { data: profile } = await sb
+        .from("profiles")
+        .select("username, role")
+        .eq("id", user.id)
+        .single();
+
+    if (!profile) {
+        alert("Account profile not found.");
+        return;
+    }
+
+    localStorage.setItem("currentUser", JSON.stringify(profile));
+
+    window.location.href =
+        profile.role === "writer" ? "writer.html" : "index.html";
+}
+
+</script>
+
+
+</body>
+
+</html>

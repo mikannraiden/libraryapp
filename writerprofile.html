@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Writer Profile</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: #E6D8C1;
+            color: #3D2B1F;
+            font-family: Georgia, serif;
+        }
+
+        nav {
+            height: 55px;
+            background-color: #3D2B1F;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 0 30px;
+
+            color: white;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 25px auto;
+        }
+
+        .box {
+            background-color: #D9B382;
+            border: 1px solid #555;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        h1,
+        h2 {
+            border-bottom: 2px solid #3D2B1F;
+            padding-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+
+            border: 1px solid #555;
+            border-radius: 6px;
+
+            background-color: #F2E7D3;
+
+            font-family: Georgia, serif;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 11px 18px;
+            margin-top: 15px;
+
+            background-color: #3D2B1F;
+            color: white;
+
+            border: none;
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-family: Georgia, serif;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .danger {
+            background-color: #7A3028;
+        }
+
+        .cover-preview {
+            width: 150px;
+            height: 210px;
+
+            object-fit: cover;
+
+            border: 1px solid #555;
+            border-radius: 6px;
+
+            margin-top: 10px;
+
+            display: none;
+        }
+
+        .my-book {
+            display: flex;
+            gap: 15px;
+
+            background-color: #E6D8C1;
+
+            border: 1px solid #555;
+            border-radius: 8px;
+
+            padding: 15px;
+
+            margin-top: 15px;
+        }
+
+        .my-book-cover {
+            width: 90px;
+            height: 125px;
+
+            object-fit: cover;
+
+            border: 1px solid #555;
+            border-radius: 5px;
+
+            background-color: #D9B382;
+
+            flex-shrink: 0;
+        }
+
+        .no-cover {
+            width: 90px;
+            height: 125px;
+
+            background-color: #D9B382;
+
+            border: 1px solid #555;
+            border-radius: 5px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            flex-shrink: 0;
+        }
+
+        .my-book-info {
+            flex: 1;
+        }
+
+        .my-book-info h3 {
+            margin-top: 0;
+        }
+
+        .chapter-item {
+            background-color: #E6D8C1;
+
+            border: 1px solid #555;
+            border-radius: 7px;
+
+            padding: 15px;
+
+            margin-top: 10px;
+        }
+
+        .chapter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+        }
+
+    
+        .profile-head {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background-color: #3D2B1F;
+            color: white;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .profile-head h1 {
+            border: none;
+            padding: 0;
+            margin: 0;
+            font-family: 'Great Vibes', 'Brush Script MT', 'Segoe Script', cursive;
+            font-weight: normal;
+            font-style: normal;
+            letter-spacing: 0;
+            font-size: 44px;
+        }
+
+        .profile-head p {
+            margin: 4px 0 0;
+        }
+
+        .btn-link {
+            display: inline-block;
+            padding: 9px 14px;
+            margin-top: 8px;
+            background-color: #3D2B1F;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .stat {
+            background-color: #E6D8C1;
+            border: 1px solid #555;
+            border-radius: 8px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            margin-top: 4px;
+        }
+        .logo{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:10px}
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        footer {
+            margin-top: auto;
+            height: 45px;
+            background-color: #3D2B1F;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 13px;
+        }
+
+    
+        .brand {
+            font-family: 'Great Vibes', 'Brush Script MT', 'Segoe Script', cursive;
+            font-size: 26px;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        nav > div {
+            white-space: nowrap;
+        }
+
+        @media (max-width: 480px) {
+
+            .brand {
+                font-size: 19px;
+            }
+
+            nav a {
+                margin-left: 8px;
+                font-size: 12px;
+            }
+
+            .logo {
+                margin-right: 6px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div><img src="logo.png" class="logo" alt="Logo" onerror="this.style.display='none'"><span class="brand">Writer Profile</span></div>
+    <div>
+        <a href="writer.html">✍️ Writer Mode</a>
+        <a href="#" onclick="logout();return false;">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="box">
+        <div class="profile-head">
+            <div class="avatar" id="avatar">?</div>
+            <div>
+                <h1 id="profileName">Writer</h1>
+                <p>Writer account</p>
+            </div>
+        </div>
+        <a class="btn-link" href="writer.html">✍️ Go to Writer Mode</a>
+    </div>
+
+    <div class="box" id="dashboard">
+
+        <h2>📊 My Writing Dashboard</h2>
+
+        <div class="stats" id="stats"></div>
+
+        <h2>📚 My Books</h2>
+
+        <div id="myBooks"></div>
+
+    </div>
+
+</div>
+
+<footer> Made with ♥ by KFJS @ 2026 </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="db.js"></script>
+<script type="text/plain" id="app-script">
+
+let currentUser = null;
+
+try {
+    currentUser = JSON.parse(localStorage.getItem("currentUser"));
+} catch (e) {}
+
+if (!currentUser) {
+    alert("Please login first.");
+    window.location.href = "login.html";
+}
+else if (currentUser.role && currentUser.role !== "writer") {
+    window.location.href = "index.html";
+}
+
+let username = currentUser ? currentUser.username : "";
+
+
+function escapeHTML(text) {
+    let div = document.createElement("div");
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+function countWords(text) {
+    let t = String(text || "").trim();
+    return t ? t.split(/\s+/).length : 0;
+}
+
+function countBookWords(book) {
+    if (!Array.isArray(book.chapters)) {
+        return 0;
+    }
+    return book.chapters.reduce(function(total, chapter) {
+        return total + countWords(chapter.content);
+    }, 0);
+}
+
+function getMyBooks() {
+    let books = [];
+    try {
+        books = JSON.parse(localStorage.getItem("books")) || [];
+    } catch (e) {}
+    if (!Array.isArray(books)) {
+        books = [];
+    }
+    return books.filter(function(book) {
+        return String(book.writer) === String(username);
+    });
+}
+
+function renderProfile() {
+
+    document.getElementById("profileName").textContent = username;
+    document.getElementById("avatar").textContent =
+        username ? username.charAt(0).toUpperCase() : "?";
+
+    let myBooks = getMyBooks();
+
+    let chapters = 0, words = 0, ongoing = 0, completed = 0, hiatus = 0;
+
+    myBooks.forEach(function(book) {
+        chapters += Array.isArray(book.chapters) ? book.chapters.length : 0;
+        words += countBookWords(book);
+        if (book.status === "Completed") { completed++; }
+        else if (book.status === "Hiatus") { hiatus++; }
+        else { ongoing++; }
+    });
+
+    let items = [
+        [myBooks.length, "Books"],
+        [chapters, "Chapters"],
+        [words.toLocaleString(), "Words Written"],
+        [ongoing, "Ongoing"],
+        [completed, "Completed"],
+        [hiatus, "On Hiatus"]
+    ];
+
+    document.getElementById("stats").innerHTML = items.map(function(item) {
+        return '<div class="stat"><div class="stat-number">' + item[0] +
+               '</div><div class="stat-label">' + item[1] + '</div></div>';
+    }).join("");
+
+    let container = document.getElementById("myBooks");
+
+    if (myBooks.length === 0) {
+        container.innerHTML =
+            '<div class="empty"><p>You haven\'t created any books yet.</p>' +
+            '<p>Create your first book in Writer Mode! ✍️</p></div>';
+        return;
+    }
+
+    container.innerHTML = myBooks.map(function(book) {
+
+        let cover = book.cover
+            ? '<img src="' + escapeHTML(book.cover) + '" class="my-book-cover">'
+            : '<div class="no-cover">📖<br>No Cover</div>';
+
+        let count = Array.isArray(book.chapters) ? book.chapters.length : 0;
+
+        return '<div class="my-book">' + cover +
+            '<div class="my-book-info">' +
+            '<h3>' + escapeHTML(book.title || "Untitled") + '</h3>' +
+            '<p>Genre: ' + escapeHTML(book.genre || "Other") + '</p>' +
+            '<p>Status: ' + escapeHTML(book.status || "Ongoing") + '</p>' +
+            '<p>Chapters: ' + count + ' &nbsp;|&nbsp; Words: ' + countBookWords(book) + '</p>' +
+            '<a class="btn-link" href="writer.html?edit=' + encodeURIComponent(book.id) + '">✏️ Edit in Writer Mode</a>' +
+            '</div></div>';
+
+    }).join("");
+}
+
+function logout() {
+    DB.signOut();
+    return;
+    window.location.href = "login.html";
+}
+
+window.addEventListener("storage", renderProfile);
+
+if (currentUser) {
+    renderProfile();
+}
+
+</script>
+<script>DB.boot();</script>
+
+</body>
+
+</html>

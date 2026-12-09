@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            background-color: #D9B382;
+
+            font-family: Arial, sans-serif;
+        }
+
+
+        .register-box {
+
+            width: 350px;
+
+            background-color: #E6D8C1;
+
+            padding: 30px;
+
+            border-radius: 12px;
+
+            border: 1px solid black;
+
+            box-shadow:
+                0 4px 10px
+                rgba(0, 0, 0, 0.2);
+        }
+
+
+        h1 {
+
+            text-align: center;
+
+            color: #3D2B1F;
+
+            margin-bottom: 25px;
+            font-family: 'Great Vibes', 'Brush Script MT', 'Segoe Script', cursive;
+            font-weight: normal;
+            font-style: normal;
+            letter-spacing: 0;
+            font-size: 46px;
+        }
+
+
+        label {
+
+            display: block;
+
+            margin-top: 12px;
+
+            color: #3D2B1F;
+
+            font-weight: bold;
+        }
+
+
+        input,
+        select {
+
+            width: 100%;
+
+            padding: 11px;
+
+            margin-top: 6px;
+
+            border: 1px solid #555;
+
+            border-radius: 6px;
+
+            background-color: white;
+        }
+
+
+        button {
+
+            width: 100%;
+
+            padding: 12px;
+
+            margin-top: 20px;
+
+            background-color: #3D2B1F;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-size: 15px;
+        }
+
+
+        button:hover {
+
+            background-color: #5A4030;
+        }
+
+
+        .login-link {
+
+            text-align: center;
+
+            margin-top: 20px;
+        }
+
+
+        .login-link a {
+
+            color: #3D2B1F;
+
+            font-weight: bold;
+
+            text-decoration: none;
+        }
+
+    
+        .brand-logo {
+            display: block;
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 4px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="register-box">
+
+    <img src="logo.png" class="brand-logo" alt="Logo" onerror="this.style.display='none'">
+    <h1>Register</h1>
+
+
+    <form onsubmit="registerUser(event)">
+
+
+        <!-- USERNAME -->
+
+        <label>
+            Username
+        </label>
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Enter username"
+            required
+        >
+
+
+
+        <!-- PASSWORD -->
+
+        <label>
+            Password
+        </label>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter password"
+            required
+        >
+
+
+
+        <!-- ACCOUNT TYPE -->
+
+        <label>
+            Account Type
+        </label>
+
+        <select id="role" required>
+
+            <option value="">
+                Select account type
+            </option>
+
+            <option value="reader">
+                Reader
+            </option>
+
+            <option value="writer">
+                Writer
+            </option>
+
+        </select>
+
+
+
+        <!-- REGISTER BUTTON -->
+
+        <button type="submit">
+            Register
+        </button>
+
+
+    </form>
+
+
+
+    <div class="login-link">
+
+        Already have an account?
+
+        <a href="login.html">
+            Login
+        </a>
+
+    </div>
+
+
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="db.js"></script>
+<script>
+
+async function registerUser(event) {
+
+    event.preventDefault();
+
+    let username = document.getElementById("username").value.trim();
+    let password = document.getElementById("password").value;
+    let role = document.getElementById("role").value;
+
+    if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) {
+        alert("Username must be 3-20 letters, numbers or underscores.");
+        return;
+    }
+
+    if (password.length < 6) {
+        alert("Password must be at least 6 characters.");
+        return;
+    }
+
+    // Is the username already taken?
+    const { data: taken } = await sb
+        .from("profiles")
+        .select("id")
+        .ilike("username", username)
+        .maybeSingle();
+
+    if (taken) {
+        alert("This username is already registered.");
+        return;
+    }
+
+    const { error } = await sb.auth.signUp({
+        email: usernameToEmail(username),
+        password: password,
+        options: { data: { username: username, role: role } }
+    });
+
+    if (error) {
+        alert("Registration failed: " + error.message);
+        return;
+    }
+
+    // Sign out so the user logs in on the login page
+    await sb.auth.signOut();
+
+    alert("Registration successful!");
+
+    window.location.href = "login.html";
+}
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookmarks</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* ==============================
+           BASE
+        ============================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #eadcc4;
+            color: #3d2b1f;
+            font-family: Georgia, serif;
+
+            /* keeps the footer at the bottom of the screen */
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        /* ==============================
+           NAVIGATION
+        ============================== */
+
+        nav {
+            height: 45px;
+            background: #432d20;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 20px;
+            padding: 0 22px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+            vertical-align: middle;
+            margin-right: auto;
+        }
+
+
+        /* ==============================
+           HEADER
+        ============================== */
+
+        header {
+            background: #e1b982;
+            padding: 25px 28px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 42px;
+            font-style: italic;
+            font-weight: normal;
+            font-family: 'Great Vibes', 'Brush Script MT', 'Segoe Script', cursive;
+            font-weight: normal;
+            font-style: normal;
+            letter-spacing: 0;
+            font-size: 54px;
+        }
+
+        header p {
+            margin: 10px 0 0;
+            font-size: 20px;
+        }
+
+
+        /* ==============================
+           MAIN CONTENT BOXES
+        ============================== */
+
+        .wrapper {
+            flex: 1;
+            padding: 28px;
+        }
+
+        .intro,
+        .box {
+            background: #ddb47f;
+            border: 1px solid #3d2b1f;
+            border-radius: 20px;
+        }
+
+        .intro {
+            padding: 48px 55px;
+            margin-bottom: 28px;
+        }
+
+        .intro h2 {
+            margin: 0;
+            font-size: 48px;
+            font-weight: normal;
+            font-style: italic;
+            font-family: 'Great Vibes', 'Brush Script MT', 'Segoe Script', cursive;
+            font-weight: normal;
+            font-style: normal;
+            letter-spacing: 0;
+            font-size: 58px;
+        }
+
+        .intro p {
+            margin: 15px 0 0;
+            font-size: 24px;
+        }
+
+        .box {
+            padding: 35px 38px;
+            min-height: 360px;
+        }
+
+        .box h2 {
+            margin: 0;
+            padding-bottom: 18px;
+            border-bottom: 3px solid #62452f;
+            font-size: 32px;
+        }
+
+
+        /* ==============================
+           BOOK CARDS
+        ============================== */
+
+        .book {
+            display: flex;
+            gap: 18px;
+            background: #eadcc4;
+            border: 1px solid #927252;
+            border-radius: 10px;
+            padding: 14px;
+            margin-top: 18px;
+        }
+
+        .cover {
+            width: 105px;
+            height: 145px;
+            object-fit: cover;
+            background: #f0e4ce;
+            border: 1px solid #927252;
+            border-radius: 5px;
+            flex: none;
+        }
+
+        .info {
+            flex: 1;
+        }
+
+        .title {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .info p {
+            margin: 5px 0;
+            font-size: 13px;
+        }
+
+
+        /* ==============================
+           BUTTONS
+        ============================== */
+
+        .buttons {
+            margin-top: 10px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .action {
+            border: 0;
+            border-radius: 5px;
+            padding: 7px 11px;
+            background: #432d20;
+            color: white;
+            font-family: Georgia;
+            cursor: pointer;
+        }
+
+
+        /* ==============================
+           EMPTY MESSAGE
+        ============================== */
+
+        .empty {
+            min-height: 260px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 22px;
+        }
+
+
+        /* ==============================
+           FOOTER
+        ============================== */
+
+        footer {
+            height: 45px;
+            background: #432d20;
+            margin-top: 30px;
+            color: white;
+            font-size: 13px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+
+        /* ==============================
+           PHONE SCREENS
+        ============================== */
+
+        @media (max-width: 600px) {
+
+            header h1 {
+                font-size: 42px;
+            }
+
+            .intro {
+                padding: 45px 55px;
+            }
+
+            .intro h2 {
+                font-size: 45px;
+            }
+
+            .intro p {
+                font-size: 20px;
+            }
+
+            .book {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <img src="logo.png" class="logo" alt="Logo" onerror="this.style.display='none'">
+        <a href="index.html" onclick="goHome(); return false;">⌂ Home</a>
+        <a href="login.html" onclick="logout(); return false;">🚪 Logout</a>
+    </nav>
+
+
+    <!-- HEADER -->
+    <header>
+        <h1>🔖 My Bookmarks</h1>
+        <p>Books you saved will appear here.</p>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="wrapper">
+
+        <section class="intro">
+            <h2>My Bookmarks</h2>
+            <p>Books you saved will appear here.</p>
+        </section>
+
+        <section class="box">
+            <h2>🔖 Bookmarked Books</h2>
+            <div id="bookmarkList">
+                <div class="empty">Loading bookmarks...</div>
+            </div>
+        </section>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer> Made with ♥ by KFJS @ 2026 </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="db.js"></script>
+<script type="text/plain" id="app-script">
+
+        // ==========================================
+        // WHO IS LOGGED IN (reader pages)
+        // ==========================================
+
+        let currentUser = null;
+
+        try {
+            currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+        } catch (e) {}
+
+        // Nobody logged in -> login page. Writers have their own pages.
+        if (!currentUser) {
+            location.replace("login.html");
+        } else if (currentUser.role === "writer") {
+            location.replace("writer.html");
+        }
+
+
+        // ==========================================
+        // NAVIGATION
+        // ==========================================
+
+        // Home button: sends each user to their own home page
+        function goHome() {
+
+            var user = null;
+
+            try {
+                user = JSON.parse(localStorage.getItem("currentUser") || "null");
+            } catch (e) {}
+
+            if (!user) {
+                location.href = "login.html";
+            } else if (user.role === "writer") {
+                location.href = "writer.html";
+            } else {
+                location.href = "index.html";
+            }
+
+        }
+
+
+        // Log out: forget the current user and go back to the login page
+        function logout() {
+
+            DB.signOut();
+    return;
+            location.href = "login.html";
+
+        }
+
+        function openBook(id) {
+            location.href = "readbook.html?id=" + encodeURIComponent(id);
+        }
+
+
+
+        // ==========================================
+        // LOAD DATA (localStorage)
+        // ==========================================
+
+        function getBooks() {
+
+            try {
+                let books = JSON.parse(localStorage.getItem("books") || "[]");
+                return Array.isArray(books) ? books : [];
+            } catch (e) {
+                return [];
+            }
+
+        }
+
+        function idOf(book) {
+            return String(book.id ?? book._id ?? "");
+        }
+
+        // Bookmarks are saved per user: { "username": ["bookId", ...] }
+        function readBookmarkStore() {
+
+            let saved = {};
+
+            try {
+                saved = JSON.parse(localStorage.getItem("bookmarks") || "{}");
+            } catch (e) {
+                console.error("Bookmark error:", e);
+            }
+
+            // Older format: one flat list for everybody -> give it to the current user
+            if (Array.isArray(saved)) {
+                let converted = {};
+                if (currentUser) {
+                    converted[currentUser.username] = saved;
+                }
+                return converted;
+            }
+
+            return (saved && typeof saved === "object") ? saved : {};
+
+        }
+
+        // ALWAYS returns an array of the current user's saved book ids.
+        function getBookmarkIds() {
+
+            if (!currentUser) {
+                return [];
+            }
+
+            let mine = readBookmarkStore()[currentUser.username];
+
+            if (!Array.isArray(mine)) {
+                return [];
+            }
+
+            return mine
+                .map(function (item) {
+                    if (item && typeof item === "object") {
+                        return String(item.id ?? item.bookId ?? item._id ?? "");
+                    }
+                    return String(item);
+                })
+                .filter(Boolean);
+
+        }
+
+        function saveBookmarkIds(ids) {
+
+            if (!currentUser) {
+                return;
+            }
+
+            let store = readBookmarkStore();
+
+            // Set removes duplicates
+            store[currentUser.username] = [...new Set(ids.map(String))];
+
+            DB.saveBookmarks(store);
+
+        }
+
+        
+
+
+
+        // ==========================================
+        // HELPERS
+        // ==========================================
+
+        // Makes text safe to put inside HTML
+        function esc(text) {
+
+            return String(text).replace(/[&<>"']/g, function (char) {
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                }[char];
+            });
+
+        }
+
+
+
+        // ==========================================
+        // REMOVE A BOOKMARK
+        // ==========================================
+
+        function removeBookmark(id) {
+
+            let ids = getBookmarkIds().filter(function (x) {
+                return x !== String(id);
+            });
+
+            saveBookmarkIds(ids);
+
+            renderBookmarks();
+
+        }
+
+
+
+        // ==========================================
+        // DISPLAY BOOKMARKED BOOKS
+        // ==========================================
+
+        function renderBookmarks() {
+
+            let box = document.getElementById("bookmarkList");
+            let books = getBooks();
+            let ids = getBookmarkIds();
+
+
+            // Keep only the books that were bookmarked
+            let marked = books.filter(function (book) {
+                return ids.includes(idOf(book));
+            });
+
+
+            // Nothing saved yet
+            if (!marked.length) {
+                box.innerHTML =
+                    '<div class="empty">' +
+                    '🔖 No bookmarked books yet.<br><br>' +
+                    'Books you bookmark will appear here.' +
+                    '</div>';
+                return;
+            }
+
+
+            // Build one card per bookmarked book
+            box.innerHTML = marked.map(function (book) {
+
+                let id = idOf(book);
+                let safeId = id.replace(/'/g, "\\'");
+                let cover = book.cover || book.coverImage || book.image || "";
+
+                let coverHTML = cover
+                    ? `<img class="cover" src="${esc(cover)}">`
+                    : `<div class="cover" style="display:flex;align-items:center;justify-content:center">No Cover</div>`;
+
+                return `
+                <article class="book">
+
+                    ${coverHTML}
+
+                    <div class="info">
+
+                        <div class="title">${esc(book.title || "Untitled Book")}</div>
+
+                        <p><b>AUTHOR:</b> ${esc(book.author || "Unknown")}</p>
+                        <p><b>GENRE:</b> ${esc(book.genre || book.category || "Unknown")}</p>
+                        <p><b>STATUS:</b> ${esc(book.status || "Ongoing")}</p>
+
+                        <div class="buttons">
+                            <button class="action" onclick="openBook('${safeId}')">📖 Read</button>
+                            <button class="action" onclick="removeBookmark('${safeId}')">❌ Remove Bookmark</button>
+                        </div>
+
+                    </div>
+
+                </article>`;
+
+            }).join("");
+
+        }
+
+
+
+        // ==========================================
+        // START
+        // ==========================================
+
+        // Show the bookmarks when the page opens
+        renderBookmarks();
+
+        // Refresh if data changes in another tab
+        window.addEventListener("storage", renderBookmarks);
+
+    </script>
+<script>DB.boot();</script>
+
+</body>
+
+</html>

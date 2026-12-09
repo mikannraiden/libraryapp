@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* ==============================
+           BASE
+        ============================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #eadcc4;
+            color: #3d2b1f;
+            font-family: Georgia, serif;
+
+            /* keeps the footer at the bottom of the screen */
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        /* ==============================
+           NAVIGATION
+        ============================== */
+
+        nav {
+            height: 40px;
+            background: #432d20;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 18px;
+            padding: 0 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+            vertical-align: middle;
+            margin-right: auto;
+        }
+
+
+        /* ==============================
+           HEADER
+        ============================== */
+
+        header {
+            background: #e1b982;
+            padding: 20px 24px 18px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 38px;
+            font-style: italic;
+            color: #17120f;
+            font-family: 'Great Vibes', 'Brush Script MT', 'Segoe Script', cursive;
+            font-weight: normal;
+            font-style: normal;
+            letter-spacing: 0;
+            font-size: 54px;
+        }
+
+        header p {
+            margin: 12px 0 0;
+            font-size: 14px;
+            color: #111;
+        }
+
+
+        /* ==============================
+           MAIN LAYOUT
+        ============================== */
+
+        .main {
+            flex: 1;
+            display: flex;
+            gap: 18px;
+            padding: 15px 18px 30px;
+            align-items: flex-start;
+        }
+
+        .left {
+            flex: 1;
+            min-width: 0;
+        }
+
+
+        /* ==============================
+           SEARCH BAR
+        ============================== */
+
+        .search {
+            width: 100%;
+            height: 30px;
+            border: 1px solid #aaa;
+            border-radius: 15px;
+            padding: 0 12px;
+            font-family: Georgia;
+            background: white;
+        }
+
+
+        /* ==============================
+           LIBRARY SHELVES (SIDEBAR)
+        ============================== */
+
+        .shelves {
+            width: 238px;
+            background: #ddb47f;
+            border: 2px solid #3d2b1f;
+            border-radius: 9px;
+            padding: 12px 11px;
+        }
+
+        .shelves h3 {
+            margin: 0 0 10px;
+            text-align: center;
+            border-bottom: 2px solid #3d2b1f;
+            padding-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .shelves b {
+            display: block;
+            margin: 7px 0 4px;
+            font-style: italic;
+            font-size: 13px;
+        }
+
+        .shelves button {
+            display: block;
+            border: 0;
+            background: transparent;
+            padding: 3px 0;
+            cursor: pointer;
+            font-family: Georgia;
+            color: #3d2b1f;
+            font-size: 12px;
+        }
+
+
+        /* ==============================
+           BOOK CARDS
+        ============================== */
+
+        .book {
+            display: flex;
+            gap: 15px;
+            background: #ddb47f;
+            border: 1px solid #7c5a39;
+            border-radius: 9px;
+            padding: 12px;
+            margin-top: 15px;
+        }
+
+        .cover {
+            width: 105px;
+            height: 145px;
+            object-fit: cover;
+            border: 1px solid #927252;
+            border-radius: 5px;
+            background: #eadcc4;
+            flex: none;
+        }
+
+        .book-info {
+            flex: 1;
+        }
+
+        .book-title {
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .book-info p {
+            margin: 4px 0;
+            font-size: 12px;
+        }
+
+        .rating {
+            margin-top: 7px;
+            font-size: 12px;
+        }
+
+
+        /* ==============================
+           BUTTONS
+        ============================== */
+
+        .buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .action {
+            border: 0;
+            border-radius: 5px;
+            background: #3d2b1f;
+            color: white;
+            padding: 6px 10px;
+            font-family: Georgia;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .bookmarked {
+            background: #6b4a31;
+        }
+
+
+        /* ==============================
+           EMPTY MESSAGE
+        ============================== */
+
+        .empty {
+            margin-top: 28px;
+            background: #ddb47f;
+            border: 1px solid #7c5a39;
+            border-radius: 10px;
+            padding: 34px 15px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+
+        /* ==============================
+           FOOTER
+        ============================== */
+
+        footer {
+            height: 40px;
+            background: #432d20;
+            color: white;
+            font-size: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+
+        /* ==============================
+           PHONE SCREENS
+        ============================== */
+
+        @media (max-width: 600px) {
+
+            header h1 {
+                font-size: 44px;
+            }
+
+            .main {
+                display: block;
+            }
+
+            .shelves {
+                width: 100%;
+                margin-top: 15px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <img src="logo.png" class="logo" alt="Logo" onerror="this.style.display='none'">
+        <a href="bookmark.html">🔖 Bookmark</a>
+        <a href="index.html" onclick="goHome(); return false;">⌂ Home</a>
+        <a href="login.html" onclick="logout(); return false;">🚪 Logout</a>
+    </nav>
+
+
+    <!-- HEADER -->
+    <header>
+        <h1>Library</h1>
+        <p>"Knowledge is silver, but true wisdom is gold"</p>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <!-- Search + book list -->
+        <section class="left">
+            <input id="searchInput" class="search" placeholder="🔍 Search for Books or Authors">
+            <div id="bookList"></div>
+        </section>
+
+        <!-- Genre shelves -->
+        <aside class="shelves">
+
+            <h3>📚 LIBRARY SHELVES</h3>
+
+            <b>Fiction</b>
+            <button onclick="setCategory('Fantasy')">&gt; Fantasy</button>
+            <button onclick="setCategory('Comedy')">&gt; Comedy</button>
+            <button onclick="setCategory('Romance')">&gt; Romance</button>
+            <button onclick="setCategory('Action')">&gt; Action</button>
+            <button onclick="setCategory('Horror')">&gt; Horror</button>
+
+            <b>Non-Fiction</b>
+            <button onclick="setCategory('History')">&gt; History</button>
+            <button onclick="setCategory('Science')">&gt; Science</button>
+            <button onclick="setCategory('Technologies')">&gt; Technologies</button>
+            <button onclick="setCategory('Biography')">&gt; Biography</button>
+            <button onclick="setCategory('')">&gt; Show All Books</button>
+
+        </aside>
+
+    </div>
+
+
+
+    <footer> Made with ♥ by KFJS @ 2026 </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="db.js"></script>
+<script type="text/plain" id="app-script">
+
+        // ==========================================
+        // WHO IS LOGGED IN (reader pages)
+        // ==========================================
+
+        let currentUser = null;
+
+        try {
+            currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+        } catch (e) {}
+
+        // Nobody logged in -> login page. Writers have their own pages.
+        if (!currentUser) {
+            location.replace("login.html");
+        } else if (currentUser.role === "writer") {
+            location.replace("writer.html");
+        }
+
+
+        // ==========================================
+        // NAVIGATION
+        // ==========================================
+
+        // Home button: sends each user to their own home page
+        function goHome() {
+
+            var user = null;
+
+            try {
+                user = JSON.parse(localStorage.getItem("currentUser") || "null");
+            } catch (e) {}
+
+            if (!user) {
+                location.href = "login.html";
+            } else if (user.role === "writer") {
+                location.href = "writer.html";
+            } else {
+                location.href = "index.html";
+            }
+
+        }
+
+
+        // Log out: forget the current user and go back to the login page
+        function logout() {
+
+            DB.signOut();
+    return;
+            location.href = "login.html";
+
+        }
+
+        function openBook(id) {
+            location.href = "readbook.html?id=" + encodeURIComponent(id);
+        }
+
+
+
+        // ==========================================
+        // LOAD DATA (localStorage)
+        // ==========================================
+
+        function getBooks() {
+
+            try {
+                let books = JSON.parse(localStorage.getItem("books") || "[]");
+                return Array.isArray(books) ? books : [];
+            } catch (e) {
+                console.error(e);
+                return [];
+            }
+
+        }
+
+        function idOf(book) {
+            return String(book.id ?? book._id ?? "");
+        }
+
+
+
+        // ==========================================
+        // BOOKMARKS
+        // ==========================================
+
+        // Bookmarks are saved per user: { "username": ["bookId", ...] }
+        function readBookmarkStore() {
+
+            let saved = {};
+
+            try {
+                saved = JSON.parse(localStorage.getItem("bookmarks") || "{}");
+            } catch (e) {
+                console.error("Bookmark error:", e);
+            }
+
+            // Older format: one flat list for everybody -> give it to the current user
+            if (Array.isArray(saved)) {
+                let converted = {};
+                if (currentUser) {
+                    converted[currentUser.username] = saved;
+                }
+                return converted;
+            }
+
+            return (saved && typeof saved === "object") ? saved : {};
+
+        }
+
+        // ALWAYS returns an array of the current user's saved book ids.
+        function getBookmarkIds() {
+
+            if (!currentUser) {
+                return [];
+            }
+
+            let mine = readBookmarkStore()[currentUser.username];
+
+            if (!Array.isArray(mine)) {
+                return [];
+            }
+
+            return mine
+                .map(function (item) {
+                    if (item && typeof item === "object") {
+                        return String(item.id ?? item.bookId ?? item._id ?? "");
+                    }
+                    return String(item);
+                })
+                .filter(Boolean);
+
+        }
+
+        function saveBookmarkIds(ids) {
+
+            if (!currentUser) {
+                return;
+            }
+
+            let store = readBookmarkStore();
+
+            // Set removes duplicates
+            store[currentUser.username] = [...new Set(ids.map(String))];
+
+            DB.saveBookmarks(store);
+
+        }
+
+        // Add the book if it isn't saved yet, remove it if it is
+        function toggleBookmark(id) {
+
+            let ids = getBookmarkIds();
+            let bookId = String(id);
+
+            if (ids.includes(bookId)) {
+                ids = ids.filter(function (x) {
+                    return x !== bookId;
+                });
+            } else {
+                ids = [...ids, bookId];
+            }
+
+            saveBookmarkIds(ids);
+            render();
+
+        }
+
+
+
+        // ==========================================
+        // HELPERS
+        // ==========================================
+
+        // Average rating text, e.g. "⭐ 4.0/5 (1 rating)"
+        function avg(book) {
+
+            let ratings = Array.isArray(book.ratings) ? book.ratings : [];
+
+            let numbers = ratings
+                .map(function (item) {
+                    return Number(item && typeof item === "object" ? item.rating : item);
+                })
+                .filter(Number.isFinite);
+
+            if (!numbers.length) {
+                return "⭐ No ratings yet";
+            }
+
+            let total = numbers.reduce(function (sum, n) {
+                return sum + n;
+            }, 0);
+
+            let label = numbers.length === 1 ? "rating" : "ratings";
+
+            return "⭐ " + (total / numbers.length).toFixed(1) +
+                   "/5 (" + numbers.length + " " + label + ")";
+
+        }
+
+        // Makes text safe to put inside HTML
+        function esc(text) {
+
+            return String(text).replace(/[&<>"']/g, function (char) {
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                }[char];
+            });
+
+        }
+
+
+
+        // ==========================================
+        // SHELVES (GENRE FILTER)
+        // ==========================================
+
+        let category = "";
+
+        function setCategory(name) {
+
+            category = name || "";
+            document.getElementById("searchInput").value = "";
+
+            render();
+
+        }
+
+
+
+        // ==========================================
+        // DISPLAY BOOKS
+        // ==========================================
+
+        function render() {
+
+            let box = document.getElementById("bookList");
+            let books = getBooks();
+            let bookmarkIds = getBookmarkIds();
+
+            let query = document
+                .getElementById("searchInput")
+                .value
+                .toLowerCase()
+                .trim();
+
+
+            // Keep only books that match the search text and the chosen shelf
+            let list = books.filter(function (book) {
+
+                let genre    = String(book.genre ?? book.category ?? "").toLowerCase();
+                let title    = String(book.title ?? "").toLowerCase();
+                let author   = String(book.author ?? "").toLowerCase();
+                let synopsis = String(book.synopsis ?? "").toLowerCase();
+
+                let matchesSearch =
+                    !query ||
+                    title.includes(query) ||
+                    author.includes(query) ||
+                    synopsis.includes(query);
+
+                let matchesShelf =
+                    !category ||
+                    genre === category.toLowerCase();
+
+                return matchesSearch && matchesShelf;
+
+            });
+
+
+            // Nothing to show
+            if (!list.length) {
+                box.innerHTML =
+                    '<div class="empty">' +
+                    '📚 No books available yet.<br><br>' +
+                    'Writers need to publish a book before it appears here.' +
+                    '</div>';
+                return;
+            }
+
+
+            // Build one card per book
+            box.innerHTML = list.map(function (book) {
+
+                let id = idOf(book);
+                let safeId = id.replace(/'/g, "\\'");
+                let isMarked = bookmarkIds.includes(id);
+                let cover = book.cover || book.coverImage || book.image || "";
+
+                let coverHTML = cover
+                    ? `<img class="cover" src="${esc(cover)}">`
+                    : `<div class="cover" style="display:flex;align-items:center;justify-content:center">No Cover</div>`;
+
+                return `
+                <article class="book">
+
+                    ${coverHTML}
+
+                    <div class="book-info">
+
+                        <div class="book-title">${esc(book.title || "Untitled Book")}</div>
+
+                        <p><b>AUTHOR:</b> ${esc(book.author || "Unknown")}</p>
+                        <p><b>GENRE:</b> ${esc(book.genre || book.category || "Unknown")}</p>
+                        <p><b>SYNOPSIS:</b> ${esc(book.synopsis || "No synopsis available.")}</p>
+                        <p><b>STATUS:</b> ${esc(book.status || "Ongoing")}</p>
+
+                        <div class="rating">${avg(book)}</div>
+
+                        <div class="buttons">
+                            <button class="action" onclick="openBook('${safeId}')">📖 Read</button>
+                            <button class="action ${isMarked ? "bookmarked" : ""}" onclick="toggleBookmark('${safeId}')">
+                                ${isMarked ? "🔖 Bookmarked" : "🔖 Bookmark"}
+                            </button>
+                        </div>
+
+                    </div>
+
+                </article>`;
+
+            }).join("");
+
+        }
+
+
+
+        // ==========================================
+        // START
+        // ==========================================
+
+        // Search as the person types
+        document.getElementById("searchInput").addEventListener("input", render);
+
+        // Refresh if data changes in another tab
+        window.addEventListener("storage", render);
+
+        // Show the books when the page opens
+        render();
+
+    </script>
+<script>DB.boot();</script>
+
+</body>
+
+</html>

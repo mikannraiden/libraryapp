@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Read Book</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: #E6D8C1;
+            color: #3D2B1F;
+            font-family: Georgia, serif;
+        }
+
+        nav {
+            height: 50px;
+            background-color: #3D2B1F;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            color: white;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            white-space: nowrap;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 25px auto;
+        }
+
+        .back-button {
+            display: inline-block;
+            background-color: #3D2B1F;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-bottom: 15px;
+        }
+
+        .book-info {
+            background-color: #D9B382;
+            border: 1px solid #3D2B1F;
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            gap: 18px;
+            margin-bottom: 15px;
+        }
+
+        .book-cover {
+            width: 120px;
+            height: 170px;
+            object-fit: cover;
+            border: 1px solid #3D2B1F;
+            border-radius: 8px;
+            background-color: #E6D8C1;
+            flex-shrink: 0;
+        }
+
+        .no-cover {
+            width: 120px;
+            height: 170px;
+            background-color: #E6D8C1;
+            border: 1px solid #3D2B1F;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .book-details {
+            flex: 1;
+        }
+
+        .book-details h1 {
+            margin-top: 0;
+            border-bottom: 2px solid #3D2B1F;
+            padding-bottom: 8px;
+            font-family: 'Great Vibes', 'Brush Script MT', 'Segoe Script', cursive;
+            font-weight: normal;
+            font-style: normal;
+            letter-spacing: 0;
+            font-size: 44px;
+        }
+
+        .rating-box {
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #E6D8C1;
+            border: 1px solid #3D2B1F;
+            border-radius: 8px;
+        }
+
+        .stars {
+            margin-top: 8px;
+        }
+
+        .star {
+            font-size: 28px;
+            cursor: pointer;
+            color: #777;
+            margin-right: 2px;
+        }
+
+        .star.selected {
+            color: #D49A00;
+        }
+
+        button {
+            background-color: #3D2B1F;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: Georgia, serif;
+            margin-top: 8px;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .bookmark-button {
+            margin-left: 5px;
+        }
+
+        .chapters {
+            background-color: #D9B382;
+            border: 1px solid #3D2B1F;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .chapters h2 {
+            border-bottom: 2px solid #3D2B1F;
+            padding-bottom: 8px;
+        }
+
+        .chapter-button {
+            width: 100%;
+            text-align: left;
+            background-color: #E6D8C1;
+            color: #3D2B1F;
+            border: 1px solid #3D2B1F;
+            margin-top: 8px;
+        }
+
+        .chapter-button:hover {
+            background-color: #CFA875;
+        }
+
+        .chapter-content {
+            background-color: #F2E7D3;
+            border: 1px solid #3D2B1F;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 15px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            display: none;
+        }
+
+        @media (max-width: 650px) {
+
+            .book-info {
+                flex-direction: column;
+            }
+
+            .book-cover,
+            .no-cover {
+                width: 120px;
+                height: 170px;
+            }
+
+        }
+
+            .logo{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:10px}
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        footer {
+            margin-top: auto;
+            height: 45px;
+            background-color: #3D2B1F;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 13px;
+        }
+
+    
+        .brand {
+            font-family: 'Great Vibes', 'Brush Script MT', 'Segoe Script', cursive;
+            font-size: 26px;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        nav > div {
+            white-space: nowrap;
+        }
+
+        @media (max-width: 480px) {
+
+            .brand {
+                font-size: 19px;
+            }
+
+            nav a {
+                margin-left: 8px;
+                font-size: 12px;
+            }
+
+            .logo {
+                margin-right: 6px;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+    <div>
+        <img src="logo.png" class="logo" alt="Logo" onerror="this.style.display='none'">
+        <span class="brand">Read Book</span>
+    </div>
+
+    <div>
+
+        <a href="index.html" onclick="goHome();return false;">
+            ⌂ Home
+        </a>
+
+        <a href="bookmark.html">
+            🔖 Bookmark
+        </a>
+
+        <a href="login.html" onclick="logout();return false;">
+            🚪 Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+
+    <a
+        href="index.html"
+        class="back-button"
+    >
+        ← Back to Library
+    </a>
+
+
+    <!-- BOOK INFORMATION -->
+
+    <div
+        class="book-info"
+        id="bookInfo"
+    >
+        Loading book...
+    </div>
+
+
+    <!-- CHAPTERS -->
+
+    <div class="chapters">
+
+        <h2>
+            📖 Chapters
+        </h2>
+
+        <div id="chapterList">
+            Loading chapters...
+        </div>
+
+    </div>
+
+
+    <!-- CHAPTER CONTENT -->
+
+    <div
+        class="chapter-content"
+        id="chapterContent"
+    >
+    </div>
+
+
+</div>
+
+
+<footer> Made with ♥ by KFJS @ 2026 </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="db.js"></script>
+<script type="text/plain" id="app-script">
+
+// ==========================================
+// WHO IS LOGGED IN (reader pages)
+// ==========================================
+
+let currentUser = null;
+
+try {
+    currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+} catch (e) {}
+
+// Nobody logged in -> login page. Writers have their own pages.
+if (!currentUser) {
+    location.replace("login.html");
+} else if (currentUser.role === "writer") {
+    location.replace("writer.html");
+}
+
+
+// Bookmarks are saved per user: { "username": ["bookId", ...] }
+function readBookmarkStore() {
+
+    let saved = {};
+
+    try {
+saved = JSON.parse(localStorage.getItem("bookmarks") || "{}");
+    } catch (e) {
+console.error("Bookmark error:", e);
+    }
+
+    // Older format: one flat list for everybody -> give it to the current user
+    if (Array.isArray(saved)) {
+let converted = {};
+if (currentUser) {
+    converted[currentUser.username] = saved;
+}
+return converted;
+    }
+
+    return (saved && typeof saved === "object") ? saved : {};
+
+}
+
+// ALWAYS returns an array of the current user's saved book ids.
+function getBookmarkIds() {
+
+    if (!currentUser) {
+return [];
+    }
+
+    let mine = readBookmarkStore()[currentUser.username];
+
+    if (!Array.isArray(mine)) {
+return [];
+    }
+
+    return mine
+.map(function (item) {
+    if (item && typeof item === "object") {
+return String(item.id ?? item.bookId ?? item._id ?? "");
+    }
+    return String(item);
+})
+.filter(Boolean);
+
+}
+
+function saveBookmarkIds(ids) {
+
+    if (!currentUser) {
+return;
+    }
+
+    let store = readBookmarkStore();
+
+    // Set removes duplicates
+    store[currentUser.username] = [...new Set(ids.map(String))];
+
+    DB.saveBookmarks(store);
+
+}
+
+
+
+// Log out: forget the current user and go back to the login page
+function logout() {
+
+    DB.signOut();
+    return;
+    location.href = "login.html";
+
+}
+
+/* HOME BUTTON: sends each user to their own home page */
+function goHome(){
+ var u=null;
+ try{u=JSON.parse(localStorage.getItem("currentUser")||"null")}catch(e){}
+ location.href=!u?"login.html":(u.role==="writer"?"writer.html":"index.html");
+}
+
+
+
+// =====================================================
+// GET BOOK ID FROM URL
+// =====================================================
+
+const urlParams =
+    new URLSearchParams(
+        window.location.search
+    );
+
+const bookId =
+    urlParams.get("id");
+
+
+// =====================================================
+// GET BOOKS FROM LOCAL STORAGE
+// =====================================================
+
+let books =
+    JSON.parse(
+        localStorage.getItem("books")
+    ) || [];
+
+
+// =====================================================
+// FIND THE BOOK
+// =====================================================
+
+let book =
+    books.find(
+        function(item) {
+
+            return String(item.id) ===
+                   String(bookId);
+
+        }
+    );
+
+
+// =====================================================
+// IMPORTANT!
+// RATING VARIABLE IS CREATED BEFORE loadBook()
+// =====================================================
+
+let selectedRating = 0;
+
+
+// =====================================================
+// CHECK IF BOOK EXISTS
+// =====================================================
+
+if (!book) {
+
+    document.getElementById(
+        "bookInfo"
+    ).innerHTML = `
+
+        <h2>
+            Book not found 😭
+        </h2>
+
+        <p>
+            Please go back to the Library
+            and choose a book again.
+        </p>
+
+    `;
+
+    document.getElementById(
+        "chapterList"
+    ).innerHTML = "";
+
+}
+
+else {
+
+    loadBook();
+
+}
+
+
+// =====================================================
+// LOAD BOOK INFORMATION
+// =====================================================
+
+function loadBook() {
+
+
+    let coverHTML;
+
+
+    if (
+        book.cover &&
+        book.cover !== ""
+    ) {
+
+        coverHTML = `
+
+            <img
+                src="${book.cover}"
+                class="book-cover"
+                alt="Book Cover"
+            >
+
+        `;
+
+    }
+
+    else {
+
+        coverHTML = `
+
+            <div class="no-cover">
+
+                📖
+                <br>
+                No Cover
+
+            </div>
+
+        `;
+
+    }
+
+
+    document.getElementById(
+        "bookInfo"
+    ).innerHTML = `
+
+        ${coverHTML}
+
+
+        <div class="book-details">
+
+            <h1>
+                ${escapeHTML(book.title)}
+            </h1>
+
+
+            <p>
+                <strong>Author:</strong>
+                ${escapeHTML(book.author || "Unknown")}
+            </p>
+
+
+            <p>
+                <strong>Genre:</strong>
+                ${escapeHTML(book.genre || "Other")}
+            </p>
+
+
+            <p>
+                <strong>Status:</strong>
+                ${escapeHTML(book.status || "Ongoing")}
+            </p>
+
+
+            <p>
+                <strong>Synopsis:</strong>
+                ${escapeHTML(
+                    book.synopsis ||
+                    "No synopsis available."
+                )}
+            </p>
+
+
+            <!-- RATING -->
+
+            <div class="rating-box">
+
+                <strong>
+                    ⭐ Rate this book
+                </strong>
+
+
+                <div
+                    class="stars"
+                    id="ratingStars"
+                >
+
+                    <span
+                        class="star"
+                        onclick="chooseRating(1)"
+                    >
+                        ☆
+                    </span>
+
+                    <span
+                        class="star"
+                        onclick="chooseRating(2)"
+                    >
+                        ☆
+                    </span>
+
+                    <span
+                        class="star"
+                        onclick="chooseRating(3)"
+                    >
+                        ☆
+                    </span>
+
+                    <span
+                        class="star"
+                        onclick="chooseRating(4)"
+                    >
+                        ☆
+                    </span>
+
+                    <span
+                        class="star"
+                        onclick="chooseRating(5)"
+                    >
+                        ☆
+                    </span>
+
+                </div>
+
+
+                <button
+                    onclick="submitRating()"
+                >
+                    Submit Rating
+                </button>
+
+
+                <div id="ratingMessage">
+                    Choose a rating from 1 to 5.
+                </div>
+
+
+                <p id="averageRating">
+                </p>
+
+            </div>
+
+
+            <!-- BOOKMARK -->
+
+            <button
+                class="bookmark-button"
+                onclick="bookmarkBook()"
+            >
+                🔖 Bookmark
+            </button>
+
+        </div>
+
+    `;
+
+
+    updateBookmarkButton();
+
+    loadRating();
+
+    loadChapters();
+
+}
+
+
+// =====================================================
+// CHOOSE RATING
+// =====================================================
+
+function chooseRating(
+    rating
+) {
+
+    selectedRating =
+        Number(rating);
+
+
+    let stars =
+        document.querySelectorAll(
+            ".star"
+        );
+
+
+    stars.forEach(
+        function(star, index) {
+
+            if (
+                index < selectedRating
+            ) {
+
+                star.textContent =
+                    "★";
+
+                star.classList.add(
+                    "selected"
+                );
+
+            }
+
+            else {
+
+                star.textContent =
+                    "☆";
+
+                star.classList.remove(
+                    "selected"
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+// =====================================================
+// SUBMIT RATING
+// =====================================================
+
+function submitRating() {
+
+
+    if (
+        selectedRating === 0
+    ) {
+
+        alert(
+            "Please choose a rating first."
+        );
+
+        return;
+
+    }
+
+
+    let currentUser =
+        JSON.parse(
+            localStorage.getItem(
+                "currentUser"
+            )
+        );
+
+
+    if (!currentUser) {
+
+        alert(
+            "Please login first before rating."
+        );
+
+        window.location.href =
+            "login.html";
+
+        return;
+
+    }
+
+
+    // Make sure ratings exists
+
+    if (
+        !Array.isArray(
+            book.ratings
+        )
+    ) {
+
+        book.ratings = [];
+
+    }
+
+
+    // Check if user already rated
+
+    let existingRating =
+        book.ratings.find(
+            function(item) {
+
+                return String(
+                    item.username
+                ) === String(
+                    currentUser.username
+                );
+
+            }
+        );
+
+
+    if (existingRating) {
+
+        existingRating.rating =
+            selectedRating;
+
+    }
+
+    else {
+
+        book.ratings.push({
+
+            username:
+                currentUser.username,
+
+            rating:
+                selectedRating
+
+        });
+
+    }
+
+
+    // Update book
+
+    let index =
+        books.findIndex(
+            function(item) {
+
+                return String(item.id) ===
+                       String(book.id);
+
+            }
+        );
+
+
+    if (index !== -1) {
+
+        books[index] =
+            book;
+
+    }
+
+
+    // SAVE TO LOCAL STORAGE
+
+    DB.saveBooks(books);
+
+
+    document.getElementById(
+        "ratingMessage"
+    ).textContent =
+        "Your rating has been saved! ⭐";
+
+
+    showAverageRating();
+
+}
+
+
+// =====================================================
+// SHOW AVERAGE RATING
+// =====================================================
+
+function showAverageRating() {
+
+
+    let ratings =
+        Array.isArray(book.ratings)
+        ? book.ratings
+        : [];
+
+
+    if (
+        ratings.length === 0
+    ) {
+
+        document.getElementById(
+            "averageRating"
+        ).textContent =
+            "No ratings yet.";
+
+        return;
+
+    }
+
+
+    let total = 0;
+
+
+    ratings.forEach(
+        function(item) {
+
+            total +=
+                Number(item.rating);
+
+        }
+    );
+
+
+    let average =
+        total / ratings.length;
+
+
+    average =
+        average.toFixed(1);
+
+
+    document.getElementById(
+        "averageRating"
+    ).textContent =
+
+        "⭐ " +
+        average +
+        "/5 — " +
+        ratings.length +
+        " rating(s)";
+
+}
+
+
+// =====================================================
+// LOAD USER'S EXISTING RATING
+// =====================================================
+
+function loadRating() {
+
+
+    let currentUser =
+        JSON.parse(
+            localStorage.getItem(
+                "currentUser"
+            )
+        );
+
+
+    if (
+        !Array.isArray(
+            book.ratings
+        )
+    ) {
+
+        book.ratings = [];
+
+    }
+
+
+    if (currentUser) {
+
+        let existingRating =
+            book.ratings.find(
+                function(item) {
+
+                    return String(
+                        item.username
+                    ) === String(
+                        currentUser.username
+                    );
+
+                }
+            );
+
+
+        if (existingRating) {
+
+            chooseRating(
+                Number(
+                    existingRating.rating
+                )
+            );
+
+
+            document.getElementById(
+                "ratingMessage"
+            ).textContent =
+                "You already rated this book. You can change your rating.";
+
+        }
+
+    }
+
+
+    showAverageRating();
+
+}
+
+
+// =====================================================
+// LOAD CHAPTERS
+// =====================================================
+
+function loadChapters() {
+
+
+    let list =
+        document.getElementById(
+            "chapterList"
+        );
+
+
+    list.innerHTML = "";
+
+
+    if (
+        !Array.isArray(
+            book.chapters
+        ) ||
+        book.chapters.length === 0
+    ) {
+
+        list.innerHTML = `
+
+            <p>
+                No chapters available yet.
+            </p>
+
+        `;
+
+        return;
+
+    }
+
+
+    book.chapters.forEach(
+        function(
+            chapter,
+            index
+        ) {
+
+
+            let button =
+                document.createElement(
+                    "button"
+                );
+
+
+            button.className =
+                "chapter-button";
+
+
+            button.textContent =
+
+                "Chapter " +
+                (index + 1) +
+                ": " +
+                (
+                    chapter.title ||
+                    "Untitled Chapter"
+                );
+
+
+            button.onclick =
+                function() {
+
+                    openChapter(
+                        index
+                    );
+
+                };
+
+
+            list.appendChild(
+                button
+            );
+
+        }
+    );
+
+}
+
+
+// =====================================================
+// OPEN CHAPTER
+// =====================================================
+
+function openChapter(
+    index
+) {
+
+
+    let chapter =
+        book.chapters[index];
+
+
+    let content =
+        document.getElementById(
+            "chapterContent"
+        );
+
+
+    content.style.display =
+        "block";
+
+
+    content.innerHTML = `
+
+        <h2>
+            ${escapeHTML(
+                chapter.title ||
+                "Chapter " + (index + 1)
+            )}
+        </h2>
+
+        <p>
+            ${escapeHTML(
+                chapter.content ||
+                ""
+            )}
+        </p>
+
+    `;
+
+
+    content.scrollIntoView({
+
+        behavior: "smooth"
+
+    });
+
+}
+
+
+// =====================================================
+// BOOKMARK
+// =====================================================
+
+function bookmarkBook() {
+
+    if (!currentUser) {
+        alert("Please login first before bookmarking.");
+        window.location.href = "login.html";
+        return;
+    }
+
+    let ids = getBookmarkIds();
+    let bookId = String(book.id);
+
+    // Same toggle as the Library page: add if missing, remove if saved
+    if (ids.includes(bookId)) {
+        ids = ids.filter(function (x) {
+            return x !== bookId;
+        });
+        alert("Bookmark removed.");
+    } else {
+        ids = [...ids, bookId];
+        alert("Bookmarked successfully! 🔖");
+    }
+
+    saveBookmarkIds(ids);
+    updateBookmarkButton();
+
+}
+
+// Shows "Bookmarked" when this book is already saved
+function updateBookmarkButton() {
+
+    let button = document.querySelector(".bookmark-button");
+
+    if (!button || !book) {
+        return;
+    }
+
+    button.textContent = getBookmarkIds().includes(String(book.id))
+        ? "🔖 Bookmarked"
+        : "🔖 Bookmark";
+
+}
+
+
+
+// =====================================================
+// ESCAPE HTML
+// =====================================================
+
+function escapeHTML(
+    text
+) {
+
+    let div =
+        document.createElement(
+            "div"
+        );
+
+
+    div.textContent =
+        String(text);
+
+
+    return div.innerHTML;
+
+}
+
+
+</script>
+<script>DB.boot();</script>
+
+
+</body>
+
+</html>
