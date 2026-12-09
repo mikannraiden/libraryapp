@@ -244,14 +244,15 @@ async function loginUser(event) {
 
     const { data: { user } } = await sb.auth.getUser();
 
-    const { data: profile } = await sb
+    const { data: profile, error: profileError } = await sb
         .from("profiles")
         .select("username, role")
         .eq("id", user.id)
-        .single();
+        .maybeSingle();
 
-    if (!profile) {
-        alert("Account profile not found.");
+    if (profileError || !profile) {
+        alert("Account profile not found.\nUser id: " + user.id +
+              "\nDetails: " + (profileError ? profileError.message : "no matching row"));
         return;
     }
 
